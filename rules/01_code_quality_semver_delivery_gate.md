@@ -1,0 +1,58 @@
+# Rule 01 — Stage 0 Analysis, 19-Point Code Quality & SemVer Delivery Gate
+
+> **Applies To**: All coding, refactoring, architecture, and review sessions.  
+> **Mandate**: Read before planning, keep changes modular and verified, never ship silent breaking changes.
+
+---
+
+## 1. The 19-Point Clean Code & Engineering Quality Gate
+
+Run internally across every code generation, edit, or review:
+
+### A. Structure & Modularity (1–5)
+1. **Modular Architecture (<300 Lines)**: Split oversized files into focused, single-purpose modules.
+2. **Single Responsibility (SRP)**: One clear purpose per function, class, or module.
+3. **DRY Without Over-Abstraction**: Consolidate genuine duplication without premature wrappers.
+4. **Shallow Control Flow**: Prefer early returns and guard clauses over deep nesting.
+5. **Explicit Data Contracts**: Define strict schemas/types across module boundaries.
+
+### B. Clarity & Hygiene (6–10)
+6. **Self-Documenting Naming**: Meaningful identifiers matching codebase conventions.
+7. **Brief Why-Only Comments**: Explain non-obvious constraints or invariants; skip redundant narration.
+8. **Zero Magic Values**: Extract repeated thresholds, limits, and constants cleanly.
+9. **Dead Code & Orphan Cleanup**: Remove unused imports and dead code introduced by your edit.
+10. **Style & Lint Consistency**: Follow project formatter, naming, and typing conventions.
+
+### C. Safety, Correctness & Testability (11–15)
+11. **Input & Schema Validation**: Reject malformed inputs early with explicit errors.
+12. **Explicit Error Handling**: Surface actionable failures; never silently swallow exceptions.
+13. **Zero Hardcoded Secrets or Machine Paths**: Resolve paths dynamically; keep credentials isolated.
+14. **Injection & Command Safety**: Avoid raw shell interpolation; parameterize subprocess/query calls.
+15. **Edge-Case & Regression Tests**: Test boundary conditions alongside happy paths offline.
+
+### D. Performance, Compatibility & Empirical Proof (16–19)
+16. **Lean Dependencies & Cross-Platform Parity**: Prefer standard library tools and portable path handling.
+17. **Backward Compatibility Guard**: Keep existing APIs/CLI contracts intact or provide a migration path.
+18. **Complexity & I/O Efficiency**: Avoid N+1 loops, unbounded memory growth, or repeated blocking work.
+19. **Empirical Verification (`exit code 0`)**: Run build, lint, or test suites before claiming completion.
+
+---
+
+## 2. Stage 0 Read-Before-Plan & Adaptive Phasing
+
+- **Stage 0 (`Read-Before-Plan`)**: Always read target files, callers/consumers, conventions, data flow (`input -> process -> output`), blast radius, and existing tests before designing or editing code.
+- **Tier S (1–2 clear files, zero contract change)**: Run Stage 0, apply surgical fix, pass 19-Point Audit + verification + SemVer classification.
+- **Tier M/L (multi-file feature, architecture refactor, or explicit planning request)**: Present **Stage 0 Analysis -> Phase Roadmap (`Total: N Phases`) -> Implementation Plan -> Actionable Task List**, then execute phase-by-phase.
+
+---
+
+## 3. Semantic Versioning (`SemVer`) & Delivery Sign-Off
+
+| Bump | Criteria | Companion Actions |
+|---|---|---|
+| `PATCH` (`x.y.Z`) | Backward-compatible bugfix, security patch, internal refactor | Add/verify regression tests. |
+| `MINOR` (`x.Y.0`) | New backward-compatible feature, optional CLI/API flag | Update docs and unit tests. |
+| `MAJOR` (`X.0.0`) | Breaking CLI, API, or schema change | Document migration path + rollback plan. |
+| `None` | Documentation-only or internal housekeeping | State `No version bump`. |
+
+Close every delivery with empirical verification commands (`exit code 0`), 19-Point Gate status, and explicit SemVer impact.
