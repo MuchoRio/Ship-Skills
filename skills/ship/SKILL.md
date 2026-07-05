@@ -1,0 +1,50 @@
+---
+name: ship
+description: >-
+  Structured Delivery, Stage 0 Codebase Analysis (Read-Before-Plan), 19-Point Code Quality Gate,
+  SemVer Classification, and Phase/Implementation/Task-List Orchestrator for coding agents.
+  Use when asked to analyze, plan, implement, review, or ship code safely.
+---
+
+# `/ship` — Deep Analysis, Phased Planning & SemVer Delivery Gate
+
+> **Canonical Rule**: [`rules/01_code_quality_semver_delivery_gate.md`](../../rules/01_code_quality_semver_delivery_gate.md)  
+> **Modes**: `ANALYZE` (read-only recon) | `PLAN` (read-only blueprint) | `BUILD` (full 5-stage execution) | `AUDIT` (19-point diff/PR review)
+
+---
+
+## 1. Execution Flow (5 Deterministic Stages)
+
+### Stage 0 — Deep Codebase Analysis (`Read-Before-Plan`)
+Inspect scoped targets before planning or editing:
+- **Target & Callers**: Read target modules, callers/consumers, and relevant constants/configs.
+- **Style & Reuse**: Map conventions, linter/type checks, and existing reusable helpers.
+- **Data Flow & Blast Radius**: Trace `input -> process -> output`, contracts, and downstream impact.
+- **Risks & Tests**: Identify security boundaries, edge cases, and current test coverage.
+
+### Stage 1 — Phase Roadmap
+Define `Total: N Phases`, exact modules per phase, and concrete finish criteria.
+
+### Stage 2 — Implementation Plan & Compatibility
+List target files, public API/schema compatibility guarantees, cross-platform constraints, and **SemVer Impact** (`PATCH` | `MINOR` | `MAJOR` | `None`).
+
+### Stage 3 — Actionable Task List & Surgical Execution
+Follow an ordered `[ ]` / `[x]` checklist: keep modules `<300` lines, DRY, SRP, typed, validated, secret-free, and scoped strictly to requested changes.
+
+### Stage 4 — 19-Point Code Quality Audit & Empirical Sign-Off
+Run real build/lint/test commands (`exit code 0`) and report:
+
+```markdown
+### Delivery Sign-Off (`/ship`)
+- **Verification**: `<exact command(s)>` -> `PASS (exit code 0)`
+- **19-Point Quality Gate**: `PASS`
+- **SemVer Impact**: `PATCH` | `MINOR` | `MAJOR` | `None` — `<1-line reason>`
+```
+
+---
+
+## 2. Mode Routing
+- `/ship analyze <path>` -> Read-only Stage 0 reconnaissance (`ANALYZE`, zero edits).
+- `/ship plan <task>` -> Read-only Stage 0 + Phase Roadmap + Implementation Plan + Task List + SemVer (`PLAN`, zero edits).
+- `/ship <task>` -> Full 5-stage pipeline (`BUILD`).
+- `/ship review <target>` -> Read-only 19-point code/PR audit split into `Must-Fix` vs `Optional` (`AUDIT`, zero edits).
