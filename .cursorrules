@@ -1,0 +1,6 @@
+# Ship-Skills Workspace Rules (Cursor IDE)
+
+1. Always perform Stage 0 Read-Before-Plan (read target files, callers, data flow, tests) before editing.
+2. Keep modules focused (<300 lines), cross-platform (pathlib / relative paths), DRY, and secret-free.
+3. Enforce the 19-Point Code Quality Gate and classify every change with SemVer (`PATCH` | `MINOR` | `MAJOR` | `None`).
+4. Close every delivery with real verification command outputs (`exit code 0`).
