@@ -9,7 +9,7 @@ description: >-
 # `/ship` — Deep Analysis, Phased Planning & SemVer Delivery Gate
 
 > **Canonical Rule**: [`rules/01_code_quality_semver_delivery_gate.md`](../../rules/01_code_quality_semver_delivery_gate.md)  
-> **Modes**: `ANALYZE` (read-only recon) | `PLAN` (read-only blueprint) | `BUILD` (full 5-stage execution) | `AUDIT` (19-point diff/PR review)
+> **Modes**: `ANALYZE` (read-only recon) | `PLAN` (read-only blueprint) | `BUILD` (full 5-stage execution) | `MIGRATE` (polyglot port) | `ADVISE` (read-only second opinion) | `AUDIT` (19-point diff/PR review)
 
 ---
 
@@ -47,4 +47,9 @@ Run real build/lint/test commands (`exit code 0`) and report:
 - `/ship analyze <path>` -> Read-only Stage 0 reconnaissance (`ANALYZE`, zero edits).
 - `/ship plan <task>` -> Read-only Stage 0 + Phase Roadmap + Implementation Plan + Task List + SemVer (`PLAN`, zero edits).
 - `/ship <task>` -> Full 5-stage pipeline (`BUILD`).
+- `/ship migrate plan <target> <A -> B>` -> Read-only semantics trap check, golden parity contract, and phased Strangler-Fig migration plan (`MIGRATE`, zero edits).
+- `/ship migrate <target> <A -> B>` -> Incremental Strangler-Fig cross-language port until 100% parity + 19-Point Sign-Off (`MIGRATE`).
+- `/ship advise <target|idea>` -> Read-only ranked architecture second opinion (`1–3` options with `(Recommended)` + trade-offs, `ADVISE`).
 - `/ship review <target>` -> Read-only 19-point code/PR audit split into `Must-Fix` vs `Optional` (`AUDIT`, zero edits).
+
+> **Advisory Guardrail (`0–3` Cap, Strictly Read-Only)**: Surface `0–3` evidence-backed recommendations (`None` when optimal) and never auto-edit out-of-scope files until explicitly approved.
