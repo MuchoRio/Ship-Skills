@@ -44,6 +44,11 @@ Run internally across every code generation, edit, or review:
 - **Tier S (1–2 clear files, zero contract change)**: Run Stage 0, apply surgical fix, pass 19-Point Audit + verification + SemVer classification.
 - **Tier M/L (multi-file feature, architecture refactor, or explicit planning request)**: Present **Stage 0 Analysis -> Phase Roadmap (`Total: N Phases`) -> Implementation Plan -> Actionable Task List**, then execute phase-by-phase.
 
+### Cross-Language Migration Gate (`Language A -> Language B`)
+1. **Runtime Semantics Trap Check**: Audit precision (`float`/`Number` vs `Decimal`), concurrency (`event loop`/`asyncio`/`goroutines`/ownership), nullability, UTF-8/OS paths, and error models (`throw` vs `Result`/`error`).
+2. **Golden Parity Contract Lock**: Capture golden I/O, JSON/HTTP schemas, CLI flags, exit codes, and cache formats before porting.
+3. **Strangler-Fig Cutover**: Keep original modules intact until target modules pass 100% parity tests and the 19-Point Code Quality Gate.
+
 ---
 
 ## 3. Semantic Versioning (`SemVer`) & Delivery Sign-Off
@@ -55,4 +60,4 @@ Run internally across every code generation, edit, or review:
 | `MAJOR` (`X.0.0`) | Breaking CLI, API, or schema change | Document migration path + rollback plan. |
 | `None` | Documentation-only or internal housekeeping | State `No version bump`. |
 
-Close every delivery with empirical verification commands (`exit code 0`), 19-Point Gate status, and explicit SemVer impact.
+Close every delivery with empirical verification commands (`exit code 0`), 19-Point Gate status, explicit SemVer impact, and `0–3` **Recommendations (Advisory, Strictly Read-Only)** grounded solely in observed code (`[High|Med] <finding> -> <action> (<trade-off>)`). Never auto-edit out-of-scope suggestions until approved.
