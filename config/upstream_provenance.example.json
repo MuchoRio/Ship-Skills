@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "skills": [
+    {
+      "id": "context7-example",
+      "upstream_repo": "upstash/context7",
+      "branch": "master",
+      "adopted_version": "mcp-v4.9.1+cli-v0.13.1",
+      "adopted_sha": "dd443f807fb8d4d54ed05ffde176b21c159530ae",
+      "adopted_date": "2026-09-27",
+      "license": "MIT",
+      "watch_paths": [
+        "skills/context7-mcp/",
+        "skills/context7-cli/"
+      ],
+      "local_files": [
+        "skills/ship/SKILL.md"
+      ],
+      "protected_customizations": [
+        "Stdlib-only offline config validation",
+        "Untrusted-data boundary on external docs"
+      ]
+    },
+    {
+      "id": "motion-design-example",
+      "upstream_repo": "emilkowalski/skills",
+      "branch": "main",
+      "adopted_version": "main@cdc447a",
+      "adopted_sha": "cdc447ac47ade70daa931b5134a56f9ba0b26e95",
+      "adopted_date": "2026-09-27",
+      "license": "MIT",
+      "watch_paths": [
+        "skills/emil-design-eng/",
+        "skills/animation-performance/",
+        "performance-cheatsheet.md"
+      ],
+      "local_files": [
+        "skills/ship/SKILL.md"
+      ],
+      "protected_customizations": [
+        "Consolidated single-skill layout without duplicate forks"
+      ]
+    }
+  ]
+}
