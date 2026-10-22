@@ -83,30 +83,29 @@ def validate_repo(root: Path = REPO_ROOT) -> dict[str, Any]:
 
 def main(argv: list[str] | None = None) -> int:
     """CLI entrypoint for Ship-Skills tooling."""
+    raw_args = list(sys.argv[1:] if argv is None else argv)
+    if raw_args and raw_args[0] == "sync-check":
+        from tools.upstream_sync import main as sync_main
+        return sync_main(raw_args[1:])
+
     parser = argparse.ArgumentParser(prog="ship.py", description="Ship-Skills verification & security CLI")
     sub = parser.add_subparsers(dest="command", required=True)
 
     val_p = sub.add_parser("validate", help="Validate skill frontmatter, UTF-8 hygiene, and Markdown links")
     val_p.add_argument("--json", action="store_true", help="Emit JSON report")
+    sub.add_parser("sync-check", help="Check upstream deltas for adopted skills")
 
-    sc_p = sub.add_parser("sync-check", help="Check upstream deltas for adopted skills")
-    sc_p.add_argument("sync_args", nargs=argparse.REMAINDER, help="Arguments forwarded to sync-check")
-
-    args = parser.parse_args(argv)
-    if args.command == "validate":
-        report = validate_repo(REPO_ROOT)
-        if args.json:
-            print(json.dumps(report, indent=2))
-        elif report["valid"]:
-            print(f"[PASS] Ship-Skills valid: {report['skills']} skill(s), {report['markdown_files']} Markdown file(s), 0 errors.")
-        else:
-            print(f"[FAIL] {len(report['errors'])} validation error(s):", file=sys.stderr)
-            for err in report["errors"]:
-                print(f"  - {err}", file=sys.stderr)
-        return 0 if report["valid"] else 1
-
-    from tools.upstream_sync import main as sync_main
-    return sync_main(args.sync_args)
+    args = parser.parse_args(raw_args)
+    report = validate_repo(REPO_ROOT)
+    if args.json:
+        print(json.dumps(report, indent=2))
+    elif report["valid"]:
+        print(f"[PASS] Ship-Skills valid: {report['skills']} skill(s), {report['markdown_files']} Markdown file(s), 0 errors.")
+    else:
+        print(f"[FAIL] {len(report['errors'])} validation error(s):", file=sys.stderr)
+        for err in report["errors"]:
+            print(f"  - {err}", file=sys.stderr)
+    return 0 if report["valid"] else 1
 
 
 if __name__ == "__main__":
