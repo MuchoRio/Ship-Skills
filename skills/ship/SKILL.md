@@ -9,7 +9,7 @@ description: >-
 # `/ship` — Deep Analysis, Phased Planning & SemVer Delivery Gate
 
 > **Canonical Rule**: [`rules/01_code_quality_semver_delivery_gate.md`](../../rules/01_code_quality_semver_delivery_gate.md)  
-> **Modes**: `ANALYZE` (read-only recon) | `PLAN` (read-only blueprint) | `BUILD` (full 5-stage execution) | `MIGRATE` (polyglot port) | `ADVISE` (read-only second opinion) | `AUDIT` (19-point diff/PR review)
+> **Modes**: `ANALYZE` (read-only recon) | `PLAN` (read-only blueprint) | `BUILD` (full 5-stage execution) | `MIGRATE` (polyglot port) | `ADOPT` (GitHub-to-native adoption & sync) | `ADVISE` (read-only second opinion) | `AUDIT` (19-point diff/PR review)
 
 ---
 
@@ -49,6 +49,9 @@ Run real build/lint/test commands (`exit code 0`) and report:
 - `/ship <task>` -> Full 5-stage pipeline (`BUILD`).
 - `/ship migrate plan <target> <A -> B>` -> Read-only semantics trap check, golden parity contract, and phased Strangler-Fig migration plan (`MIGRATE`, zero edits).
 - `/ship migrate <target> <A -> B>` -> Incremental Strangler-Fig cross-language port until 100% parity + 19-Point Sign-Off (`MIGRATE`).
+- `/ship adopt plan <github-url|path>` -> Read-only license, flaw & overlap audit (`ADOPT`, zero edits).
+- `/ship adopt <github-url|path>` -> Convert external skill into clean stdlib helper + unit tests + provenance entry (`ADOPT`).
+- `/ship adopt sync all | <id>` -> Run `python3 ship.py sync-check` and triage upstream deltas (`ADOPT | ADAPT | SKIP | REJECT`).
 - `/ship advise <target|idea>` -> Read-only ranked architecture second opinion (`1–3` options with `(Recommended)` + trade-offs, `ADVISE`).
 - `/ship review <target>` -> Read-only 19-point code/PR audit split into `Must-Fix` vs `Optional` (`AUDIT`, zero edits).
 
