@@ -87,6 +87,9 @@ def main(argv: list[str] | None = None) -> int:
     if raw_args and raw_args[0] == "sync-check":
         from tools.upstream_sync import main as sync_main
         return sync_main(raw_args[1:])
+    if raw_args and raw_args[0] == "adopt-scan":
+        from tools.adopt_security_scanner import main as scan_main
+        return scan_main(raw_args[1:])
 
     parser = argparse.ArgumentParser(prog="ship.py", description="Ship-Skills verification & security CLI")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -94,6 +97,7 @@ def main(argv: list[str] | None = None) -> int:
     val_p = sub.add_parser("validate", help="Validate skill frontmatter, UTF-8 hygiene, and Markdown links")
     val_p.add_argument("--json", action="store_true", help="Emit JSON report")
     sub.add_parser("sync-check", help="Check upstream deltas for adopted skills")
+    sub.add_parser("adopt-scan", help="Run pre-flight malware, invisible Unicode & hook scanner")
 
     args = parser.parse_args(raw_args)
     report = validate_repo(REPO_ROOT)

@@ -49,8 +49,8 @@ Run real build/lint/test commands (`exit code 0`) and report:
 - `/ship <task>` -> Full 5-stage pipeline (`BUILD`).
 - `/ship migrate plan <target> <A -> B>` -> Read-only semantics trap check, golden parity contract, and phased Strangler-Fig migration plan (`MIGRATE`, zero edits).
 - `/ship migrate <target> <A -> B>` -> Incremental Strangler-Fig cross-language port until 100% parity + 19-Point Sign-Off (`MIGRATE`).
-- `/ship adopt plan <github-url|path>` -> Read-only license, flaw & overlap audit (`ADOPT`, zero edits).
-- `/ship adopt <github-url|path>` -> Convert external skill into clean stdlib helper + unit tests + provenance entry (`ADOPT`).
+- `/ship adopt plan <github-url|path>` -> Read-only pre-flight `ship.py adopt-scan`, license, flaw & overlap audit (`ADOPT`, zero edits).
+- `/ship adopt <github-url|path>` -> Pre-flight `ship.py adopt-scan` security gate + convert external skill into clean stdlib helper + unit tests + provenance entry (`ADOPT`).
 - `/ship adopt sync all | <id>` -> Run `python3 ship.py sync-check` and triage upstream deltas (`ADOPT | ADAPT | SKIP | REJECT`).
 - `/ship advise <target|idea>` -> Read-only ranked architecture second opinion (`1–3` options with `(Recommended)` + trade-offs, `ADVISE`).
 - `/ship review <target>` -> Read-only 19-point code/PR audit split into `Must-Fix` vs `Optional` (`AUDIT`, zero edits).

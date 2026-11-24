@@ -43,6 +43,14 @@ class TestShipCli(unittest.TestCase):
         payload = json.loads(buf.getvalue())
         self.assertGreaterEqual(payload["registered"], 2)
 
+    def test_cli_adopt_scan_json(self) -> None:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = main(["adopt-scan", str(REPO_ROOT / "skills" / "ship"), "--json"])
+        self.assertEqual(code, 0)
+        payload = json.loads(buf.getvalue())
+        self.assertEqual(payload["verdict"], "PASS")
+
 
 if __name__ == "__main__":
     unittest.main()
