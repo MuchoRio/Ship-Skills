@@ -134,7 +134,7 @@ Ship-Skills/
 │   ├── adopt_security_scanner.py                ← Anti-malware, Trojan Unicode & postinstall scanner
 │   └── upstream_sync.py                         ← Zero-token GitHub upstream delta classifier
 ├── config/upstream_provenance.example.json      ← Sample provenance registry for adopt-sync
-└── tests/                                       ← 20 offline unittest suites
+└── tests/                                       ← 21 offline unittest suites
 ```
 
 ---

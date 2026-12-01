@@ -79,6 +79,19 @@ def scan_package_json(source_name: str, text: str) -> list[dict[str, Any]]:
     return hits
 
 
+def _is_quoted_doc_example(source_name: str, line: str, match: re.Match[str]) -> bool:
+    """Return True if an injection phrase is an inline quoted example inside docs (not HTML comment)."""
+    if Path(source_name).suffix.lower() not in {".md", ".txt"}:
+        return False
+    span = match.group(0)
+    prefix = line[: match.start()]
+    if "<!--" in span or ("<!--" in prefix and "-->" not in prefix.split("<!--")[-1]):
+        return False
+    if match.start() == 0 or line[match.start() - 1] not in ('"', "'", "`", "\u201c"):
+        return False
+    return bool(re.match(r'^[^\n"\'`\u201d]{0,30}["\'`\u201d]', line[match.end() :]))
+
+
 def scan_text(source_name: str, text: str) -> list[dict[str, Any]]:
     """Scan a text/code artifact for Unicode spoofing, injection, malware pipes & secrets."""
     hits: list[dict[str, Any]] = []
@@ -91,8 +104,13 @@ def scan_text(source_name: str, text: str) -> list[dict[str, Any]]:
         if RE_CRED_PATHS.search(stripped) and RE_NET_CMD.search(stripped):
             hits.append(_hit(source_name, idx, "SEC-EXFIL-01", "HIGH", stripped, "Sensitive credential path combined with outbound network command."))
         for rule_id, severity, pattern, why in RULES:
-            if pattern.search(line):
-                hits.append(_hit(source_name, idx, rule_id, severity, stripped, why))
+            match = pattern.search(line)
+            if match:
+                eff_sev, eff_why = severity, why
+                if rule_id == "SEC-INJ-01" and _is_quoted_doc_example(source_name, line, match):
+                    eff_sev = "MEDIUM"
+                    eff_why = "Quoted prompt-injection example in docs; verify it is defensive documentation rather than an active directive."
+                hits.append(_hit(source_name, idx, rule_id, eff_sev, stripped, eff_why))
     if Path(source_name).name == "package.json":
         hits.extend(scan_package_json(source_name, text))
     return hits
