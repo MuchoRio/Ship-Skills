@@ -4,7 +4,7 @@
 
 **Structured Delivery, Stage 0 Read-Before-Plan, 19-Point Code Quality Gate & Anti-Malware Skill Adoption for AI Coding Agents**
 
-[Overview](#overview) · [Commands](#commands) · [Security Pre-Flight](#security-pre-flight) · [Ask Your AI](#ask-your-ai-agent-to-apply-it) · [Repository Structure](#repository-structure)
+[Overview](#overview) · [Commands](#commands) · [Security Pre-Flight](#security-pre-flight) · [Ask Your AI](#ask-your-ai-agent-to-apply-it) · [Examples](#daily-prompt-examples) · [Repository Structure](#repository-structure)
 
 </div>
 
@@ -79,11 +79,110 @@ Tolong terapkan https://github.com/MuchoRio/Ship-Skills ke environment/workspace
 3. Integrasikan `rules/01_code_quality_semver_delivery_gate.md` ke aturan workspace tanpa menimpa konfigurasi lain yang sudah ada, lalu verifikasi dengan `python3 -m unittest discover -s tests`.
 ```
 
-**Daily Prompt Examples:**
-- `/ship-plan add rate limiting to our REST API`
-- `/ship-adopt https://github.com/owner/cool-skill`
-- `/ship-sync all`
-- `/ship-review HEAD~1..HEAD`
+---
+
+## Daily Prompt Examples
+
+Each workflow stays **read-only** when planning or auditing, and writes only verified, modular code when building or adopting:
+
+### 1. Plan Before Coding (`/ship-plan`)
+```text
+/ship-plan add rate limiting to our REST API
+```
+<details>
+<summary>View sample output — Stage 0 Analysis, Phase Roadmap, Task List &amp; SemVer</summary>
+
+> **Mode:** `PLAN` (Read-only — zero files modified)
+>
+> **Stage 0 — Read-Before-Plan:**
+> - **Targets & Callers:** `src/api/router.ts` registers 6 public routes (`/auth/*`, `/orders/*`); `src/middleware/index.ts` chains `cors` → `authGuard`.
+> - **Data Flow & Blast Radius:** Incoming `Request` → `authGuard` → route handler. Adding rate limiting ahead of `authGuard` protects login/token routes from brute-force spikes.
+> - **Risks & Tests:** Reverse-proxy deployments need `X-Forwarded-For` trust boundaries; `tests/api/router.test.ts` has 12 passing integration tests.
+>
+> **Phase Roadmap (`Total: 2 Phases`):**
+> - **Phase 1:** Add sliding-window limiter helper (`src/middleware/rateLimit.ts`, `<120` lines) + config thresholds (`RATE_LIMIT_MAX`, `RATE_LIMIT_WINDOW_MS`).
+> - **Phase 2:** Wire middleware into `src/api/router.ts`, emit `429 Too Many Requests` + `Retry-After` header, and add offline unit/integration tests.
+>
+> **Implementation Plan & Compatibility:**
+> - **Backward Compatibility:** Existing 2xx/4xx response schemas remain unchanged; only bursts exceeding quota receive `429`.
+> - **SemVer Impact:** `MINOR` (new backward-compatible middleware and optional env thresholds).
+>
+> **Actionable Task List:**
+> - [ ] Extract rate-limit store interface & memory adapter (`src/middleware/rateLimit.ts`)
+> - [ ] Attach limiter to `/auth/*` and `/orders/*` in `src/api/router.ts`
+> - [ ] Add boundary tests (under-limit, exact-threshold, reset-window) and run `npm test`
+>
+> *Stopped in read-only mode — awaiting your approval to execute.*
+
+</details>
+
+### 2. Adopt an External Skill Safely (`/ship-adopt`)
+```text
+/ship-adopt https://github.com/owner/cool-skill
+```
+<details>
+<summary>View sample output — Security Gate, License Triage &amp; Native Rewrite Plan</summary>
+
+> **Mode:** `ADOPT` (Pre-flight screened via `ship.py adopt-scan`)
+>
+> **1. Security Screening (`python3 ship.py adopt-scan https://github.com/owner/cool-skill --json`):**
+> - **Verdict:** `PASS` (`12` files scanned · `0 CRITICAL` · `0 HIGH` · `1 MEDIUM`)
+> - **Finding:** `SEC-INJ-01` (`WARN`) on `README.md:42` — quoted documentation example outside HTML comment; no Bidi overrides, pipe-to-shell chains, credential reads, or malicious `package.json` hooks.
+>
+> **2. License & Overlap Triage:**
+> - **License:** `MIT` (compatible).
+> - **Check-First Overlap:** No existing skill covers `cool-skill`'s scope; safe to adopt cleanly.
+>
+> **3. Native Rewrite & Provenance Stamp:**
+> - Rewrote core utility into pure-stdlib `tools/cool_helper.py` (`148` lines, zero external dependencies).
+> - Added `skills/cool-skill/SKILL.md`, offline tests (`tests/test_cool_helper.py`), and pinned baseline commit SHA in `config/upstream_provenance.json`.
+> - **Verification:** `python3 ship.py validate` + `python3 -m unittest discover -s tests` → `PASS (exit code 0)`.
+
+</details>
+
+### 3. Check Upstream Skill Deltas (`/ship-sync`)
+```text
+/ship-sync all
+```
+<details>
+<summary>View sample output — Zero-Token Delta Classification &amp; Controlled Triage</summary>
+
+> **Mode:** `SYNC` (Powered by `python3 ship.py sync-check --json`)
+>
+> | Skill ID | Upstream Repo | Status | Watched Diffs | Triage |
+> | :--- | :--- | :--- | :--- | :--- |
+> | `context7-docs` | `upstash/context7` | `UP-TO-DATE` | `0` commits ahead | — |
+> | `design-craft` | `acme/design-skills` | `NOISE-ONLY` | `README.md` typo only | `SKIP` |
+> | `cool-skill` | `owner/cool-skill` | `ACTIONABLE` | `scripts/parser.py` (`+18/-4`) | `ADAPT` |
+>
+> **Controlled Triage (`cool-skill`):**
+> - **ADAPT:** Ported upstream edge-case fix for empty YAML blocks into `tools/cool_helper.py` while preserving local stdlib-only & `<300`-line constraints.
+> - **SKIP:** Ignored upstream `package.json` telemetry script addition.
+> - Updated `adopted_sha` in `config/upstream_provenance.json` and re-verified `unittest` + `ship.py validate` (`exit code 0`).
+
+</details>
+
+### 4. Audit a Diff or PR (`/ship-review`)
+```text
+/ship-review HEAD~1..HEAD
+```
+<details>
+<summary>View sample output — 19-Point Code Audit (Must-Fix vs Optional &amp; SemVer)</summary>
+
+> **Mode:** `AUDIT` (Read-only — zero files modified)
+>
+> **Must-Fix (Blocks Merge):**
+> - **[Gate #14 · Command Safety]** `tools/runner.py:48` passes user-supplied `target` into `subprocess.run(f"check {target}", shell=True)`. Replace with parameterized argv `subprocess.run(["check", target], shell=False)` and validate input first.
+> - **[Gate #15 · Regression Tests]** No test covers malformed/empty `target` inputs on the new parser path.
+>
+> **Optional (`1` Advisory Improvement):**
+> - **[Gate #4 · Shallow Control Flow]** `tools/runner.py:31–46` has 4 nested `if` blocks; early returns would flatten readability without changing behavior.
+>
+> **Delivery Audit Sign-Off:**
+> - **19-Point Quality Gate:** `FAIL` (2 Must-Fix items: #14, #15)
+> - **SemVer Impact:** `PATCH` (internal security & input-validation fix; CLI contract unchanged)
+
+</details>
 
 ---
 
