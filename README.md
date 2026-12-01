@@ -4,7 +4,7 @@
 
 **Structured Delivery, Stage 0 Read-Before-Plan, 19-Point Code Quality Gate & Anti-Malware Skill Adoption for AI Coding Agents**
 
-[Overview](#overview) · [Commands](#commands) · [Security Pre-Flight](#security-pre-flight) · [Quick Start](#quick-start) · [Ask Your AI](#ask-your-ai-agent-to-apply-it) · [Multi-Client Setup](#multi-client-setup) · [Verification](#verification)
+[Overview](#overview) · [Commands](#commands) · [Security Pre-Flight](#security-pre-flight) · [Ask Your AI](#ask-your-ai-agent-to-apply-it) · [Repository Structure](#repository-structure)
 
 </div>
 
@@ -59,30 +59,9 @@ Adopting unvetted third-party skills can expose coding agents to hidden prompt i
 
 ---
 
-## Quick Start
-
-Requires **Python 3.10+** (pure standard library — zero `pip install` dependencies). Optional [`gh`](https://cli.github.com/) CLI enables remote GitHub read-only scans and upstream sync checks.
-
-```bash
-git clone https://github.com/MuchoRio/Ship-Skills.git
-cd Ship-Skills
-
-# 1. Validate skill frontmatter, UTF-8 cleanliness & Markdown links
-python3 ship.py validate
-
-# 2. Scan a local skill directory or remote GitHub repo (read-only) before adopting
-python3 ship.py adopt-scan skills --json
-python3 ship.py adopt-scan https://github.com/emilkowalski/skills --max-files 10 --json
-
-# 3. Preview skill installation for Antigravity, Claude Code, Codex, or Cursor
-python3 ship.py install --target antigravity --dry-run
-```
-
----
-
 ## Ask Your AI Agent to Apply It
 
-Don't want to wire files manually? Paste one of the prompts below directly into **Antigravity**, **Claude Code**, **Codex CLI**, or **Cursor**:
+Requires **Python 3.10+** (pure standard library — zero `pip install` dependencies; optional [`gh`](https://cli.github.com/) CLI for remote GitHub scans & sync). Paste one of the prompts below directly into **Antigravity**, **Claude Code**, **Codex CLI**, or **Cursor**:
 
 **English:**
 ```text
@@ -108,19 +87,6 @@ Tolong terapkan https://github.com/MuchoRio/Ship-Skills ke environment/workspace
 
 ---
 
-## Multi-Client Setup
-
-| Client | Install Command | Bootstrap Template |
-| :--- | :--- | :--- |
-| **Antigravity / Gemini CLI** | `python3 ship.py install --target antigravity` | [`GEMINI.md`](GEMINI.md) |
-| **Claude Code** | `python3 ship.py install --target claude` | [`CLAUDE.md`](CLAUDE.md) |
-| **Codex CLI** | `python3 ship.py install --target codex` | [`AGENTS.md`](AGENTS.md) |
-| **Cursor IDE** | `python3 ship.py install --target cursor` | [`.cursorrules`](.cursorrules) |
-
-> Pass `--copy` on Windows systems without symlink privileges, or `--dest <custom_dir>` to target a workspace-local skills folder. Also review [`rules/01_code_quality_semver_delivery_gate.md`](rules/01_code_quality_semver_delivery_gate.md).
-
----
-
 ## Repository Structure
 
 ```text
@@ -138,13 +104,5 @@ Ship-Skills/
 ```
 
 ---
-
-## Verification
-
-```bash
-python3 -m unittest discover -s tests -v
-python3 ship.py validate
-python3 ship.py adopt-scan skills --json
-```
 
 See [`CHANGELOG.md`](CHANGELOG.md) for release history · Licensed under [`MIT`](LICENSE).
