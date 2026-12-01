@@ -4,7 +4,7 @@
 
 **Structured Delivery, Stage 0 Read-Before-Plan, 19-Point Code Quality Gate & Anti-Malware Skill Adoption for AI Coding Agents**
 
-[Overview](#overview) · [Commands](#commands) · [Security Pre-Flight](#security-pre-flight) · [Quick Start](#quick-start) · [Multi-Client Setup](#multi-client-setup) · [Verification](#verification)
+[Overview](#overview) · [Commands](#commands) · [Security Pre-Flight](#security-pre-flight) · [Quick Start](#quick-start) · [Ask Your AI](#ask-your-ai-agent-to-apply-it) · [Multi-Client Setup](#multi-client-setup) · [Verification](#verification)
 
 </div>
 
@@ -77,6 +77,34 @@ python3 ship.py adopt-scan https://github.com/emilkowalski/skills --max-files 10
 # 3. Preview skill installation for Antigravity, Claude Code, Codex, or Cursor
 python3 ship.py install --target antigravity --dry-run
 ```
+
+---
+
+## Ask Your AI Agent to Apply It
+
+Don't want to wire files manually? Paste one of the prompts below directly into **Antigravity**, **Claude Code**, **Codex CLI**, or **Cursor**:
+
+**English:**
+```text
+Please inspect and apply https://github.com/MuchoRio/Ship-Skills cleanly to my environment:
+1. Clone or read the repository and run `python3 ship.py adopt-scan skills --json` plus `python3 ship.py validate` first.
+2. Install all 8 skills (`/ship` and `/ship-*`) for my active AI coding client using `python3 ship.py install --target <antigravity|claude|codex|cursor>`.
+3. Wire `rules/01_code_quality_semver_delivery_gate.md` into my workspace rules without overwriting unrelated existing settings, then verify with `python3 -m unittest discover -s tests`.
+```
+
+**Bahasa Indonesia:**
+```text
+Tolong terapkan https://github.com/MuchoRio/Ship-Skills ke environment/workspace saya dengan aman:
+1. Cek repositorinya dulu dan jalankan `python3 ship.py adopt-scan skills --json` serta `python3 ship.py validate`.
+2. Pasang ke-8 skill (`/ship` dan `/ship-*`) ke client AI saya lewat `python3 ship.py install --target <antigravity|claude|codex|cursor>`.
+3. Integrasikan `rules/01_code_quality_semver_delivery_gate.md` ke aturan workspace tanpa menimpa konfigurasi lain yang sudah ada, lalu verifikasi dengan `python3 -m unittest discover -s tests`.
+```
+
+**Daily Prompt Examples:**
+- `/ship-plan add rate limiting to our REST API`
+- `/ship-adopt https://github.com/owner/cool-skill`
+- `/ship-sync all`
+- `/ship-review HEAD~1..HEAD`
 
 ---
 
