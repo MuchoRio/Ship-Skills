@@ -43,16 +43,16 @@ Run real build/lint/test commands (`exit code 0`) and report:
 
 ---
 
-## 2. Mode Routing
-- `/ship analyze <path>` -> Read-only Stage 0 reconnaissance (`ANALYZE`, zero edits).
-- `/ship plan <task>` -> Read-only Stage 0 + Phase Roadmap + Implementation Plan + Task List + SemVer (`PLAN`, zero edits).
+## 2. Mode Routing & Standalone Shortcuts
+- `/ship analyze <path>` ([`/ship-analyze`](../ship-analyze/SKILL.md)) -> Read-only Stage 0 reconnaissance (`ANALYZE`, zero edits).
+- `/ship plan <task>` ([`/ship-plan`](../ship-plan/SKILL.md)) -> Read-only Stage 0 + Phase Roadmap + Implementation Plan + Task List + SemVer (`PLAN`, zero edits).
 - `/ship <task>` -> Full 5-stage pipeline (`BUILD`).
-- `/ship migrate plan <target> <A -> B>` -> Read-only semantics trap check, golden parity contract, and phased Strangler-Fig migration plan (`MIGRATE`, zero edits).
-- `/ship migrate <target> <A -> B>` -> Incremental Strangler-Fig cross-language port until 100% parity + 19-Point Sign-Off (`MIGRATE`).
-- `/ship adopt plan <github-url|path>` -> Read-only pre-flight `ship.py adopt-scan`, license, flaw & overlap audit (`ADOPT`, zero edits).
-- `/ship adopt <github-url|path>` -> Pre-flight `ship.py adopt-scan` security gate + convert external skill into clean stdlib helper + unit tests + provenance entry (`ADOPT`).
-- `/ship adopt sync all | <id>` -> Run `python3 ship.py sync-check` and triage upstream deltas (`ADOPT | ADAPT | SKIP | REJECT`).
-- `/ship advise <target|idea>` -> Read-only ranked architecture second opinion (`1–3` options with `(Recommended)` + trade-offs, `ADVISE`).
-- `/ship review <target>` -> Read-only 19-point code/PR audit split into `Must-Fix` vs `Optional` (`AUDIT`, zero edits).
+- `/ship migrate plan <target> <A -> B>` ([`/ship-migrate`](../ship-migrate/SKILL.md)) -> Read-only semantics trap check, golden parity contract, and phased Strangler-Fig migration plan (`MIGRATE`, zero edits).
+- `/ship migrate <target> <A -> B>` ([`/ship-migrate`](../ship-migrate/SKILL.md)) -> Incremental Strangler-Fig cross-language port until 100% parity + 19-Point Sign-Off (`MIGRATE`).
+- `/ship adopt plan <github-url|path>` ([`/ship-adopt`](../ship-adopt/SKILL.md)) -> Read-only pre-flight `ship.py adopt-scan`, license, flaw & overlap audit (`ADOPT`, zero edits).
+- `/ship adopt <github-url|path>` ([`/ship-adopt`](../ship-adopt/SKILL.md)) -> Pre-flight `ship.py adopt-scan` security gate + convert external skill into clean stdlib helper + unit tests + provenance entry (`ADOPT`).
+- `/ship adopt sync all | <id>` ([`/ship-sync`](../ship-sync/SKILL.md)) -> Run `python3 ship.py sync-check` and triage upstream deltas (`ADOPT | ADAPT | SKIP | REJECT`).
+- `/ship advise <target|idea>` ([`/ship-advise`](../ship-advise/SKILL.md)) -> Read-only ranked architecture second opinion (`1–3` options with `(Recommended)` + trade-offs, `ADVISE`).
+- `/ship review <target>` ([`/ship-review`](../ship-review/SKILL.md)) -> Read-only 19-point code/PR audit split into `Must-Fix` vs `Optional` (`AUDIT`, zero edits).
 
 > **Advisory Guardrail (`0–3` Cap, Strictly Read-Only)**: Surface `0–3` evidence-backed recommendations (`None` when optimal) and never auto-edit out-of-scope files until explicitly approved.
