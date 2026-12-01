@@ -2,6 +2,10 @@
 
 All notable changes to **Ship-Skills** follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] — 2026-12-01
+- Calibrated `SEC-INJ-01` in `tools/adopt_security_scanner.py` to downgrade quoted prompt-injection documentation examples outside HTML comments to `MEDIUM` (`WARN`), eliminating false positives on security documentation and adding a regression test (`21/21` offline tests).
+- Streamlined `README.md` with copy-paste English and Indonesian **Ask Your AI Agent to Apply It** prompts replacing the manual Quick Start section.
+
 ## [1.0.0] — 2026-12-01
 - Added 7 standalone shortcut skills (`/ship-analyze`, `/ship-plan`, `/ship-migrate`, `/ship-adopt`, `/ship-sync`, `/ship-advise`, `/ship-review`) alongside master `/ship`.
 - Added cross-platform `ship.py install` command (`antigravity`, `claude`, `codex`, `cursor`) with `--dry-run`, `--copy`, and `--dest` support.
