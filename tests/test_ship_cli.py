@@ -51,6 +51,26 @@ class TestShipCli(unittest.TestCase):
         payload = json.loads(buf.getvalue())
         self.assertEqual(payload["verdict"], "PASS")
 
+    def test_cli_install_dry_run_and_copy(self) -> None:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            code = main(["install", "--target", "antigravity", "--dry-run", "--json"])
+        self.assertEqual(code, 0)
+        dry = json.loads(buf.getvalue())
+        self.assertTrue(dry["dry_run"])
+        self.assertEqual(dry["count"], 8)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = Path(tmp) / "skills"
+            buf2 = io.StringIO()
+            with contextlib.redirect_stdout(buf2):
+                code2 = main(["install", "--target", "claude", "--dest", str(dest), "--copy", "--json"])
+            self.assertEqual(code2, 0)
+            installed = json.loads(buf2.getvalue())
+            self.assertEqual(installed["count"], 8)
+            self.assertTrue((dest / "ship" / "SKILL.md").is_file())
+            self.assertTrue((dest / "ship-adopt" / "SKILL.md").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -5,7 +5,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
+import shutil
 import sys
 from pathlib import Path
 from typing import Any
@@ -13,6 +15,12 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parent
 RE_FRONTMATTER = re.compile(r"^---\n([\s\S]*?)\n---\n", re.MULTILINE)
 RE_MD_LINK = re.compile(r"(?<!!)\[[^\]]+\]\(([^)\s]+)\)")
+INSTALL_TARGETS: dict[str, Path] = {
+    "antigravity": Path.home() / ".gemini" / "config" / "skills",
+    "claude": Path.home() / ".claude" / "skills",
+    "codex": Path.home() / ".codex" / "skills",
+    "cursor": Path.cwd() / ".cursor" / "skills",
+}
 
 
 def _extract_frontmatter_field(block: str, key: str) -> str:
@@ -81,6 +89,40 @@ def validate_repo(root: Path = REPO_ROOT) -> dict[str, Any]:
     return {"valid": not errors, "skills": len(skill_dirs), "markdown_files": len(md_files), "errors": errors}
 
 
+def install_skills(
+    target: str,
+    dest_override: Path | None = None,
+    use_copy: bool = False,
+    dry_run: bool = False,
+    root: Path = REPO_ROOT,
+) -> dict[str, Any]:
+    """Install all /ship* skills into an AI coding client's skill directory safely."""
+    dest_dir = (dest_override or INSTALL_TARGETS[target]).expanduser().resolve()
+    skill_dirs = sorted(p for p in (root / "skills").iterdir() if p.is_dir() and (p / "SKILL.md").is_file())
+    actions: list[dict[str, str]] = []
+    if not dry_run:
+        dest_dir.mkdir(parents=True, exist_ok=True)
+    for src in skill_dirs:
+        dst = dest_dir / src.name
+        if dst.exists() and not dst.is_symlink():
+            actions.append({"skill": src.name, "status": "SKIPPED_EXISTING_DIR", "dest": str(dst)})
+            continue
+        mode = "copy" if use_copy else "symlink"
+        if not dry_run:
+            if dst.is_symlink():
+                dst.unlink()
+            if use_copy:
+                shutil.copytree(src, dst)
+            else:
+                try:
+                    os.symlink(src, dst, target_is_directory=True)
+                except OSError:
+                    shutil.copytree(src, dst)
+                    mode = "copy-fallback"
+        actions.append({"skill": src.name, "status": f"DRY_RUN_{mode.upper()}" if dry_run else mode.upper(), "dest": str(dst)})
+    return {"target": target, "dest_dir": str(dest_dir), "dry_run": dry_run, "count": len(actions), "actions": actions}
+
+
 def main(argv: list[str] | None = None) -> int:
     """CLI entrypoint for Ship-Skills tooling."""
     raw_args = list(sys.argv[1:] if argv is None else argv)
@@ -96,10 +138,24 @@ def main(argv: list[str] | None = None) -> int:
 
     val_p = sub.add_parser("validate", help="Validate skill frontmatter, UTF-8 hygiene, and Markdown links")
     val_p.add_argument("--json", action="store_true", help="Emit JSON report")
+    inst_p = sub.add_parser("install", help="Install /ship* skills into Antigravity, Claude, Codex, or Cursor")
+    inst_p.add_argument("--target", required=True, choices=sorted(INSTALL_TARGETS), help="Target AI coding agent client")
+    inst_p.add_argument("--dest", type=Path, default=None, help="Override target skills directory")
+    inst_p.add_argument("--copy", action="store_true", help="Copy skill folders instead of creating symlinks")
+    inst_p.add_argument("--dry-run", action="store_true", help="Preview installation without writing files")
+    inst_p.add_argument("--json", action="store_true", help="Emit JSON report")
     sub.add_parser("sync-check", help="Check upstream deltas for adopted skills")
     sub.add_parser("adopt-scan", help="Run pre-flight malware, invisible Unicode & hook scanner")
 
     args = parser.parse_args(raw_args)
+    if args.command == "install":
+        res = install_skills(args.target, dest_override=args.dest, use_copy=args.copy, dry_run=args.dry_run)
+        if args.json:
+            print(json.dumps(res, indent=2))
+        else:
+            print(f"[{'DRY-RUN' if res['dry_run'] else 'OK'}] Installed {res['count']} skill(s) for {res['target']} -> {res['dest_dir']}")
+        return 0
+
     report = validate_repo(REPO_ROOT)
     if args.json:
         print(json.dumps(report, indent=2))
