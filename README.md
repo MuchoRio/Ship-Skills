@@ -4,7 +4,7 @@
 
 **Structured Delivery, Stage 0 Read-Before-Plan, 19-Point Code Quality Gate & Anti-Malware Skill Adoption for AI Coding Agents**
 
-[Overview](#overview) · [Commands](#commands) · [Security Pre-Flight](#security-pre-flight) · [Ask Your AI](#ask-your-ai-agent-to-apply-it) · [Examples](#daily-prompt-examples) · [Repository Structure](#repository-structure)
+[Overview](#overview) · [Commands](#commands) · [Engineering Standards](#engineering-standards) · [Security Pre-Flight](#security-pre-flight) · [Ask Your AI](#ask-your-ai-agent-to-apply-it) · [Examples](#daily-prompt-examples) · [Repository Structure](#repository-structure)
 
 </div>
 
@@ -43,6 +43,18 @@ flowchart LR
 | `/ship adopt sync all \| <id>` | [`/ship-sync`](skills/ship-sync/SKILL.md) | `SYNC` | Zero-token upstream delta check & controlled triage (`ADOPT \| ADAPT \| SKIP \| REJECT`) |
 | `/ship advise <target\|idea>` | [`/ship-advise`](skills/ship-advise/SKILL.md) | `ADVISE` | Read-only second opinion returning 1–3 ranked options (`(Recommended)` + trade-offs) |
 | `/ship review <target>` | [`/ship-review`](skills/ship-review/SKILL.md) | `AUDIT` | Read-only 19-Point Code & PR Audit split into `Must-Fix` vs `Optional` |
+
+---
+
+## Engineering Standards
+
+Beyond the 19-Point Code Quality Gate, [`rules/01_code_quality_semver_delivery_gate.md`](rules/01_code_quality_semver_delivery_gate.md) enforces 8 battle-tested standards for responsive UIs, safe parallelism, and clean parsing:
+
+- **True Lazy Loading & SWR Bootstrap**: Mount routes/tabs conditionally (`activePage === key`) rather than hiding eager DOM nodes, split fast RAM `/api/bootstrap` composites from slow external probes with Stale-While-Revalidate (SWR), and compress `>= 2 KB` JSON payloads with stdlib `gzip`/`brotli`.
+- **Non-Blocking I/O & CPU Isolation**: Keep hot request loops free of blocking subprocesses; parallelize independent I/O via bounded `Promise.allSettled` + single-flight deduplication (`Map`), and isolate CPU-heavy tasks in worker pools.
+- **Work-Stealing Pools, Commit Mutex & CLI Semaphores**: Use synchronous-cursor work-stealing queues (no chunk head-of-line stalls), separate parallel fan-out from a serialized commit mutex for shared risk/budget state, and guard single-session CLIs with a FIFO semaphore (`max 1`) plus `shouldAbort` queue cancellation.
+- **Multi-Slice Hydration & `null != Unauthorized`**: Check every required state slice in lazy page-hydration guards, merge multi-source realtime streams rather than overwriting, and never flash login/OTP or error banners while status is still `null`.
+- **Semantic Status SSOT, CSS Cascade & URL-Stripped Parsing**: Centralize status badge tone mapping (`fallback: neutral`, never defaulting unknown/blocked states to green), verify global CSS rules before placing inputs in compact toolbars, and strip URLs/markdown link targets before regex numeric extraction.
 
 ---
 
@@ -191,7 +203,7 @@ Each workflow stays **read-only** when planning or auditing, and writes only ver
 ```text
 Ship-Skills/
 ├── ship.py                                      ← Stdlib CLI (validate, install, sync-check, adopt-scan)
-├── rules/01_code_quality_semver_delivery_gate.md ← Stage 0, 19-Point Gate, Migration & Adoption Security rules
+├── rules/01_code_quality_semver_delivery_gate.md ← Stage 0, 19-Point Gate, Performance/Concurrency & Adoption Security rules
 ├── skills/
 │   ├── ship/SKILL.md                            ← Master /ship 5-stage orchestrator
 │   └── ship-{analyze,plan,migrate,adopt,sync,advise,review}/SKILL.md

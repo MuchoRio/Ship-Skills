@@ -2,6 +2,9 @@
 
 All notable changes to **Ship-Skills** follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+- Expanded [`rules/01_code_quality_semver_delivery_gate.md`](rules/01_code_quality_semver_delivery_gate.md) and [`README.md`](README.md) with the 8-point Performance, Concurrency, Lazy Hydration, Status SSOT & URL-Stripped Parsing engineering standards (true conditional lazy mounting, single-flight/SWR bootstrap, work-stealing pools + serialized commit mutex + single-session FIFO CLI semaphore with `shouldAbort`, multi-slice hydration `null != unauthorized`, and semantic badge tone SSOT).
+
 ## [1.0.1] — 2026-12-01
 - Calibrated `SEC-INJ-01` in `tools/adopt_security_scanner.py` to downgrade quoted prompt-injection documentation examples outside HTML comments to `MEDIUM` (`WARN`), eliminating false positives on security documentation and adding a regression test (`21/21` offline tests).
 - Streamlined `README.md` with copy-paste English and Indonesian **Ask Your AI Agent to Apply It** prompts replacing the manual Quick Start section.
