@@ -33,8 +33,15 @@ Run internally across every code generation, edit, or review:
 ### D. Performance, Compatibility & Empirical Proof (16–19)
 16. **Lean Dependencies & Cross-Platform Parity**: Prefer standard library tools and portable path handling.
 17. **Backward Compatibility Guard**: Keep existing APIs/CLI contracts intact or provide a migration path.
-18. **Complexity & I/O Efficiency**: Avoid N+1 loops, unbounded memory growth, or repeated blocking work.
+18. **Complexity, Concurrency & I/O Efficiency**: Avoid N+1 loops, unbounded memory growth, blocking event loops, or fake hidden-DOM lazy routes.
 19. **Empirical Verification (`exit code 0`)**: Run build, lint, or test suites before claiming completion.
+
+#### Performance, Concurrency & Lazy-Load Engineering Standard
+Apply when building or auditing dashboards, APIs, workers, or data pipelines:
+1. **True Lazy Loading & Code Splitting**: Conditionally mount inactive routes/tabs (`activePage === key`) instead of rendering all views hidden with CSS (`display: none` / `hidden-page` defeats `React.lazy`); hydrate off-page data only upon navigation.
+2. **Async Non-Blocking I/O & Single-Flight Deduplication**: Keep hot handlers free of blocking I/O or subprocesses; run independent I/O concurrently via bounded `Promise.allSettled` + explicit timeouts; coalesce duplicate concurrent calls with single-flight maps (`Map`).
+3. **Multithreading & Worker Isolation (CPU vs I/O Discipline)**: Use non-blocking async I/O for network/DB calls, and offload genuine CPU-bound tasks (heavy parsing, indicators, crypto, compression, image/video transforms) to worker pools (`worker_threads`, Web Workers, OS threadpools, async `zlib`) without oversubscribing CPU cores.
+4. **Fast In-Memory BFF Bootstrap vs Slow External Data & SWR**: Split fast RAM bootstrap composites (`GET /api/bootstrap`, `< 50ms`) from slow external probes; serve cached results immediately with **Stale-While-Revalidate (SWR)** while refreshing in the background; strip raw upstream payload bloat and apply stdlib `gzip`/`brotli` compression for `>= 2 KB` JSON responses.
 
 ---
 

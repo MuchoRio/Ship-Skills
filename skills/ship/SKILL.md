@@ -26,7 +26,7 @@ Inspect scoped targets before planning or editing:
 Define `Total: N Phases`, exact modules per phase, and concrete finish criteria.
 
 ### Stage 2 — Implementation Plan & Compatibility
-List target files, public API/schema compatibility guarantees, cross-platform constraints, and **SemVer Impact** (`PATCH` | `MINOR` | `MAJOR` | `None`).
+List target files, public API/schema compatibility guarantees, performance/concurrency & lazy-load checks (conditional route/tab mounting vs hidden CSS DOM, non-blocking async I/O + single-flight dedupe, worker isolation for CPU-bound work, fast RAM bootstrap vs slow external SWR, and compressed lean payloads), cross-platform constraints, and **SemVer Impact** (`PATCH` | `MINOR` | `MAJOR` | `None`).
 
 ### Stage 3 — Actionable Task List & Surgical Execution
 Follow an ordered `[ ]` / `[x]` checklist: keep modules `<300` lines, DRY, SRP, typed, validated, secret-free, and scoped strictly to requested changes.
